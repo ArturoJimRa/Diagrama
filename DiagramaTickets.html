@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa de Flujo - Sistema de Tickets</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f3f4f6;
+      padding: 40px;
+      color: #1f2937;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 34px;
+      color: #111827;
+    }
+
+    .flow-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    .step {
+      width: 230px;
+      min-height: 180px;
+      border-radius: 18px;
+      padding: 22px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      transition: transform .2s ease;
+    }
+
+    .step:hover {
+      transform: translateY(-5px);
+    }
+
+    .step h2 {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .step p {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: .95;
+    }
+
+    .arrow {
+      font-size: 40px;
+      color: #6b7280;
+      font-weight: bold;
+    }
+
+    .unidad {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+    }
+
+    .ticket {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    }
+
+    .jefe {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    }
+
+    .trabajador {
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+    }
+
+    .seguimiento {
+      background: linear-gradient(135deg, #0891b2, #0e7490);
+    }
+
+    .cerrado {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+    }
+
+    .table-container {
+      max-width: 1200px;
+      margin: auto;
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .table-title {
+      background: #111827;
+      color: white;
+      padding: 18px;
+      font-size: 22px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #e5e7eb;
+      padding: 16px;
+      font-size: 15px;
+      text-align: left;
+    }
+
+    td {
+      padding: 16px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+
+    tr:hover {
+      background: #f9fafb;
+    }
+
+    @media(max-width: 1200px){
+      .flow-container {
+        flex-direction: column;
+      }
+
+      .arrow {
+        transform: rotate(90deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎫 Flujo del Sistema de Tickets</h1>
+
+  <div class="flow-container">
+
+    <div class="step unidad">
+      <h2>👤 Usuario</h2>
+      <p>
+        El usuario de unidad genera un ticket reportando una incidencia dentro del sistema.
+      </p>
+    </div>
+
+    <div class="arrow">➜</div>
+
+    <div class="step ticket">
+      <h2>📥 Ticket</h2>
+      <p>
+        El ticket se registra automáticamente y se envía una notificación al área correspondiente.
+      </p>
+    </div>
+
+    <div class="arrow">➜</div>
+
+    <div class="step jefe">
+      <h2>👨‍💼 Jefe</h2>
+      <p>
+        El jefe revisa el ticket, define prioridad y asigna al trabajador responsable.
+      </p>
+    </div>
+
+    <div class="arrow">➜</div>
+
+    <div class="step trabajador">
+      <h2>👨‍🔧 Trabajador</h2>
+      <p>
+        El trabajador atiende la incidencia, responde y actualiza el estado del ticket.
+      </p>
+    </div>
+
+    <div class="arrow">➜</div>
+
+    <div class="step seguimiento">
+      <h2>💬 Seguimiento</h2>
+      <p>
+        El usuario puede consultar respuestas, avances y cambios del ticket en tiempo real.
+      </p>
+    </div>
+
+    <div class="arrow">➜</div>
+
+    <div class="step cerrado">
+      <h2>✅ Cerrado</h2>
+      <p>
+        Una vez solucionado, el ticket cambia a estado cerrado y queda almacenado en historial.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="table-container">
+
+    <div class="table-title">
+      📌 Funcionalidades del Sistema
+    </div>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Funcionalidad</th>
+          <th>Descripción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>🎫 Creación de tickets</td>
+          <td>Los usuarios pueden generar incidencias dirigidas a diferentes áreas.</td>
+        </tr>
+
+        <tr>
+          <td>🔔 Notificaciones</td>
+          <td>El sistema notifica automáticamente nuevos tickets y respuestas.</td>
+        </tr>
+
+        <tr>
+          <td>👨‍💼 Gestión por jefe</td>
+          <td>Los jefes asignan tickets y definen prioridades.</td>
+        </tr>
+
+        <tr>
+          <td>👨‍🔧 Asignación de personal</td>
+          <td>Los tickets pueden asignarse y reasignarse entre trabajadores.</td>
+        </tr>
+
+        <tr>
+          <td>📊 Prioridades</td>
+          <td>Manejo de prioridades: Crítico, Alto, Medio y Bajo.</td>
+        </tr>
+
+        <tr>
+          <td>📅 SLA</td>
+          <td>Control de tiempos límite y cumplimiento de atención.</td>
+        </tr>
+
+        <tr>
+          <td>💬 Respuestas</td>
+          <td>Seguimiento completo mediante historial de respuestas.</td>
+        </tr>
+
+        <tr>
+          <td>📚 Historial</td>
+          <td>Todos los tickets quedan almacenados para consulta.</td>
+        </tr>
+
+        <tr>
+          <td>📤 Exportación</td>
+          <td>Generación de reportes en Excel.</td>
+        </tr>
+
+        <tr>
+          <td>🔐 Roles y permisos</td>
+          <td>Control de accesos según el tipo de usuario.</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</body>
+</html>
